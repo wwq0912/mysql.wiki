@@ -1,3 +1,4 @@
+1：
 ```
 DELIMITER $$
   CREATE PROCEDURE testProcedure(
@@ -26,7 +27,8 @@ DELIMITER ;
 call testProcedure(1, 18, 'name1');
 call testProcedure(1, 18, 'name2');
 ```
-不支持动态表名
+
+2： 不支持动态表名
 ```
 DELIMITER $$
   CREATE PROCEDURE testCreateTableProcedure(
@@ -51,7 +53,9 @@ DELIMITER ;
 ```
 call testCreateTableProcedure('testProcedure');
 ```
-怎么实现动态表名
+
+
+3：怎么实现动态表名
 ```
 DROP PROCEDURE IF EXISTS testCreateTableProcedure;
 DELIMITER $$
