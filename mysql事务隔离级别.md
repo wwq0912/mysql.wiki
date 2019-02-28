@@ -25,6 +25,6 @@ update table set ? where ?; <br>
 delete from table where ?; <br>
 对于当前读，只有第一条是加共享锁 其他都是排他锁。
 
- update/delete/insert 自动加排他锁 select不加锁 除非
- SELECT * FROM table_name WHERE ... for update 是意向排他锁
-SELECT * FROM table_name WHERE  lock in share mode 是意向共享锁
+ update/delete/insert 自动加排他锁<br> select不加锁 除非<br>
+ SELECT * FROM table_name WHERE ... for update 是意向排他锁<br>
+SELECT * FROM table_name WHERE  lock in share mode 是意向共享锁<br>
