@@ -10,3 +10,18 @@
 2、不可重复读：在同一个事务中,不同时间查询到的数据不一样. 数据可能update/delete <br>
 3、幻读：在同一事务中，同一查询多次进行时候，由于其他插入操作（insert）的事务提交，导致每次返回不同的结果集。<br>
 小结：不可重复读的和幻读很容易混淆，不可重复读侧重于修改，幻读侧重于新增或删除。
+
+
+
+
+
+读操作可以分成两类：快照读 (snapshot read)与当前读 (current read)
+* 快照读：普通的select语句
+* 当前读：
+select * from table where ? lock in share mode; <br>
+select * from table where ? for update; <br>
+insert into table values (…); <br>
+update table set ? where ?; <br>
+delete from table where ?; <br>
+
+对于当前读，只有第一条是加共享锁 其他都是排他锁。
