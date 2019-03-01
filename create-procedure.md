@@ -1,7 +1,8 @@
 1：
 ```
+DROP PROCEDURE IF EXISTS test_procedure;
 DELIMITER $$
-  CREATE PROCEDURE testProcedure(
+  CREATE PROCEDURE test_procedure(
       IN classId INT,
       IN studentAge INT,
       IN studentName varchar(45)
@@ -24,14 +25,15 @@ DELIMITER ;
 ```
 调用
 ```
-call testProcedure(1, 18, 'name1');
-call testProcedure(1, 18, 'name2');
+call test_procedure(1, 18, 'name1');
+call test_procedure(1, 18, 'name2');
 ```
 
 2： 不支持动态表名
 ```
+DROP PROCEDURE IF EXISTS test_create_table_procedure;
 DELIMITER $$
-  CREATE PROCEDURE testCreateTableProcedure(
+  CREATE PROCEDURE test_create_table_procedure(
       IN tableName varchar(45)
   )
   BEGIN
@@ -51,15 +53,15 @@ DELIMITER ;
 ```
 调用
 ```
-call testCreateTableProcedure('testProcedure');
+call test_create_table_procedure('testProcedure');
 ```
 
 
 3：怎么实现动态表名
 ```
-DROP PROCEDURE IF EXISTS testCreateTableProcedure;
+DROP PROCEDURE IF EXISTS test_create_table_procedure;
 DELIMITER $$
-CREATE PROCEDURE testCreateTableProcedure(IN TEMP_TABLE_NAME varchar(100))
+CREATE PROCEDURE test_create_table_procedure(IN TEMP_TABLE_NAME varchar(100))
   BEGIN
  SET @sql = concat('CREATE TABLE ', TEMP_TABLE_NAME, ' (`id` int(11) NOT NULL, PRIMARY KEY (`id`))  ENGINE=INNODB DEFAULT CHARSET=UTF8');
 PREPARE stmt1 FROM @sql;
@@ -71,5 +73,5 @@ DELIMITER ;
 ```
 调用
 ```
-call testCreateTableProcedure('testProcedure');
+call test_create_table_procedure('testProcedure');
 ```
