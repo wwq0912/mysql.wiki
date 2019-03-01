@@ -16,6 +16,24 @@ Transaction isolation Sector<br>
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br><br><br>
+
 读操作可以分成两类：快照读 (snapshot read)与当前读 (current read)
 * 快照读：普通的select语句
 * 当前读：
