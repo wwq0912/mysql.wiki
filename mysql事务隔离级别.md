@@ -38,8 +38,16 @@ delete from table where ?; <br>
 https://blog.csdn.net/zhongyangjian/article/details/51968675?utm_source=blogxgwz9 （好的例子！！）<br>
 例子在1.2.1 锁与索引的关系<br>
 summary:<br>
-table: msg<br>
-id: 主键 / token 非唯一索引 / message没有索引<br>
+```
+CREATE TABLE IF NOT EXISTS `msg` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `token` varchar(45) DEFAULT NULL,
+  `message` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `FK_TOKEN` (`token`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC;
+
+```
 **不可重复读**（read-committed）<br>
 它可以防止不同事务版本的数据修改提交时造成数据冲突的情况，但当别的事务插入数据时可能会出现问题。
 事务A：
@@ -48,23 +56,22 @@ select * from msg where token="asd"
 ```
 result:
 ```
-id |token | message
-4| asd | 订单号是多少
+# ID, token, message
+'4', 'asd', '订单号多少'
 
-update msg set message=‘订单’ where token=‘asd’;  1 row(s) affected
+update msg set message='订单' where token='asd';  1 row(s) affected
 ```
-
 事务B
 ```
-innsert into msg values (null, 'asd', 'hello'); commit;
+insert into msg values (null,'asd','hello'); commit;
 ```
 事务A <br>
 select * from msg where token="asd"; return 2 rows;
-所以这里就出现了幻读<br>
+所以这里就出现了幻读<br><br>
 **可重复读**（repeatable-read) 可以避免幻读， innodb引入了gap锁。<br>
  在事务A执行：update msg set message=‘订单’ where token=‘asd’;  <br>
-innodb首先会和RC级别一样，给索引上的记录添加上X锁，此外，还在非唯一索引’asd’与相邻两个索引的区间加上锁。
-这样，当事务B在执行```insert into msg values (null,‘asd',’hello’); commit;```时，会首先检查这个区间是否被锁上，如果被锁上，则不能立即执行，需要等待该gap锁被释放。这样就能避免幻读问题。
-
+innodb首先会和RC级别一样，给索引上的记录添加上X锁，此外，还在非唯一索引'asd'与相邻两个索引的区间加上锁。<br>
+这样，当事务B在执行```insert into msg values (null,'asd','hello'); ```时，会首先检查这个区间是否被锁上，如果被锁上，则不能立即执行，需要等待该gap锁被释放。这样就能避免幻读问题。 (这个锁不是事务A的update执行完就可以释放的，需要是事务A结束掉)<br>
+Question: 什么叫相邻的两个索引区间？？？ 按什么排序的啊
 
 
