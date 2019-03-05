@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS `msg` (
 ```
 **不可重复读**（read-committed）<br>
 它可以防止不同事务版本的数据修改提交时造成数据冲突的情况，但当别的事务插入数据时可能会出现问题。
+
 事务A：
 ```
 select * from msg where token="asd" 
@@ -65,13 +66,20 @@ update msg set message='订单' where token='asd';  1 row(s) affected
 ```
 insert into msg values (null,'asd','hello'); commit;
 ```
-事务A <br>
+事务A
+````
 select * from msg where token="asd"; return 2 rows;
-所以这里就出现了幻读<br><br>
+````
+所以这里就出现了幻读 </br>
+
 **可重复读**（repeatable-read) 可以避免幻读， innodb引入了gap锁。<br>
  在事务A执行：update msg set message=‘订单’ where token=‘asd’;  <br>
 innodb首先会和RC级别一样，给索引上的记录添加上X锁，此外，还在非唯一索引'asd'与相邻两个索引的区间加上锁。<br>
 这样，当事务B在执行```insert into msg values (null,'asd','hello'); ```时，会首先检查这个区间是否被锁上，如果被锁上，则不能立即执行，需要等待该gap锁被释放。这样就能避免幻读问题。 (这个锁不是事务A的update执行完就可以释放的，需要是事务A结束掉)<br>
 Question: 什么叫相邻的两个索引区间？？？ 按什么排序的啊
 
+<br> ======================== ok还是不懂怎么加的gap锁 好像要学B+树索引<br>
+gap的知识来了--。超棒的例子 ---http://hedengcheng.com/?p=771#_Toc374698322<br> 
+相应的gap lock就是加在gap上的锁，还有一个next-key锁，是记录+记录前面的gap的组合的锁。 <br>
+  只有在read repeatable或者以上的隔离级别下的特定操作才会取得gap锁 （特定操作， select * for update/ locak in share mode/update/delete) 这些特殊操作除了对唯一索引的唯一搜索外（比如自增长的ID） 都会获取gap/next-key锁。 锁掉扫描范围
 
