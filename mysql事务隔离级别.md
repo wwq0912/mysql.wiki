@@ -12,27 +12,7 @@ Transaction isolation Sector<br>
 3、幻读：在同一事务中，同一查询多次进行时候，由于其他插入操作（insert）的事务提交，导致每次返回不同的结果集。<br>
 小结：不可重复读的和幻读很容易混淆，不可重复读侧重于修改，幻读侧重于新增
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<br><br><br><br><br><br>
+<br>
 
 读操作可以分成两类：快照读 (snapshot read)与当前读 (current read)
 * 快照读：普通的select语句
@@ -43,3 +23,46 @@ insert into table values (…); <br>
 update table set ? where ?; <br>
 delete from table where ?; <br>
 对于当前读，只有第一条是加共享锁 其他都是排他锁。
+<br>
+
+四钟锁
+
+ |四种锁   | 共享锁s  |    排他锁x|   意向共享锁is | 意向排他锁ix |
+|--------|--------|--------|-------|-------|
+ | 共享锁s    |         兼容    |      冲突 |        兼容        |   冲突| 
+ | 排他锁x			| 冲突        |  冲突		|  冲突    |       冲突| 
+ | 意向共享锁is		| 兼容       |   冲突		|  兼容	  |      兼容| 
+ | 意向排他锁ix	   |  冲突		|  冲突		|  兼容	    |    兼容| 
+
+下面会用到锁的知识--， 
+https://blog.csdn.net/zhongyangjian/article/details/51968675?utm_source=blogxgwz9 （好的例子！！）<br>
+例子在1.2.1 锁与索引的关系<br>
+summary:<br>
+table: msg
+id: 主键 / token 非唯一索引 / message没有索引
+可重复读（repeatable-read):
+它可以防止不同事务版本的数据修改提交时造成数据冲突的情况，但当别的事务插入数据时可能会出现问题。
+事务A：
+```
+select * from msg where token="asd" 
+```
+result:
+```
+id |token | message
+4| asd | 订单号是多少
+```
+事务B
+```
+innsert into msg values (null, 'asd', 'hello'); commit;
+```
+select * from msg where token="asd"; return 2 rows;
+所以这里就出现了幻读<br>
+
+
+
+可重复读（repeatable-read) 可以避免幻读， innodb引入了gap锁。
+
+
+
+
+
