@@ -43,10 +43,10 @@ CREATE TABLE IF NOT EXISTS `student` (
 ```
 
 ```
-INSERT INTO ``.`student` (`ID`, `CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES ('1', '1', '1', 'student1');
-INSERT INTO ``.`student` (`CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES ('1', '1', 'student2');
-INSERT INTO ``.`student` (`CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES ('1', '1', 'student3');
-INSERT INTO ``.`student` (`CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES ('1', '1', 'student4');
+INSERT INTO `student` (`ID`, `CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES ('1', '1', '1', 'student1');
+INSERT INTO `student` (`CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES ('1', '1', 'student2');
+INSERT INTO `student` (`CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES ('1', '1', 'student3');
+INSERT INTO `student` (`CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES ('1', '1', 'student4');
 ```
 
 
@@ -63,7 +63,7 @@ mysql> select * from student;
 ```
 
 ```
-mysql> SELECT group_concat(STUDENT_NAME) FROM newton.student group by CLASS_ID;
+mysql> SELECT group_concat(STUDENT_NAME) FROM student group by CLASS_ID;
 +----------------------------+
 | group_concat(STUDENT_NAME) |
 +----------------------------+
