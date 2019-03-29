@@ -71,3 +71,6 @@ mysql> SELECT group_concat(STUDENT_NAME) FROM newton.student group by CLASS_ID;
 +----------------------------+
 1 row in set, 1 warning (0.00 sec)
 ```
+
+UTF-8编码中，一个英文字符等于一个字节，一个中文（含繁体）等于三个字节。
+
