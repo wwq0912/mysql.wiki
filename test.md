@@ -78,7 +78,11 @@ select * from (
 | student1!=3                         |        4 |
 +-------------------------------------+----------+
 ```
-可以看到@class_id都是2 所以应该是student表的最后一条数据的class_id赋值给他了 所以可能@class_id:=class_id AS class_id执行了n次。。。 <br>
-如果@class_id:=class_id AS class_id<br>
-改成 @class_id:=class_id AS class_id_result<br>
-就可以正常work了 不会有','   感觉应该是用了一样的变量名所以强制执行了赋值语句<br>
+可以看到第一次的@class_id都是2, 所以可以确定的是赋值语句先执行了。。。所以到底是哪条class_id给他赋值的呢？？？<br>
+我的准备数据 class_id为2的那条按class_id 排序（不论升降）一直都会排在中间 所以否定了按order by之后的数据取值。。。所以大胆猜想
+应该是student表的最后一条数据的class_id赋值给他了 <br>
+
+解决方案2：<br>
+将@class_id:=class_id AS class_id<br>
+改成 @class_id:=class_id AS **class_id_result**<br>
+就可以正常work了 不会有',' <br>
