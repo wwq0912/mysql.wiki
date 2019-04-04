@@ -86,3 +86,6 @@ select * from (
 将@class_id:=class_id AS class_id<br>
 改成 @class_id:=class_id AS **class_id_result**<br>
 就可以正常work了 不会有',' <br>
+
+   
+一般的order by是在select之后 但是这种情况下为了取出正确的数据所以必须先执行order by
