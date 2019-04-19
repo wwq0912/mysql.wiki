@@ -14,6 +14,8 @@ INSERT INTO `student` (`ID`, `CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES (
 INSERT INTO `student` (`CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES ('1', '1', 'student2');
 INSERT INTO `student` (`CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES ('1', '1', 'student3');
 INSERT INTO `student` (`CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES ('1', '2', 'student4');
+INSERT INTO `testSchema`.`student` (`CLASS_ID`, `STUDENT_AGE`, `STUDENT_NAME`) VALUES ('1', '2', 'student5');
+
 
 ```
 ```
@@ -24,9 +26,10 @@ mysql> select * from student;
 |  1 |        1 |           1 | student1     |
 |  2 |        1 |           1 | student2     |
 |  3 |        1 |           1 | student3     |
-|  4 |        2 |           1 | student4     |
+|  4 |        2 |           2 | student4     |
+|  8 |        1 |           2 | student5     |
 +----+----------+-------------+--------------+
-4 rows in set (0.00 sec)
+5 rows in set (0.00 sec)
 ```
 一个简单的例子建议下什么使用**case when end**
 
@@ -51,6 +54,31 @@ FROM student;
 | student2     | class1    |
 | student3     | class1    |
 | student4     | class2    |
+| student5     | class1    |
 +--------------+-----------+
-4 rows in set (0.00 sec)
+5 rows in set (0.00 sec)
+```
+
+下一个需求 把所有class_id相同的student的name拼接起来
+
+```
+SET @student_name:="";
+SET @class_id:='';
+
+select * from (
+
+    SELECT @student_name:= 
+    CASE 
+    
+    WHEN @class_id=class_id 
+    
+    THEN concat(@student_name, ', ' ,student_name)
+    
+    ELSE student_name
+    END 
+    AS student_name, @class_id:=class_id AS class_id
+    FROM student 
+    order by class_id
+) as temp
+;
 ```
