@@ -118,7 +118,7 @@ select * from (
 
 如果要只取每个class的一条
 ```
-select MAX(student_name),className  from (
+select MAX(student_name) as studentNames,className  from (
 
     SELECT @student_name:= 
     
@@ -138,11 +138,11 @@ group by className
 ;
 ```
 ```
-+------------------------------+----------+
-| studentNames                 | class_id |
-+------------------------------+----------+
-| student1, student2, student3 |        1 |
-| student4                     |        2 |
-+------------------------------+----------+
++----------------------------------------+-----------+
+| studentNames                           | className |
++----------------------------------------+-----------+
+| student1, student2, student3, student5 |         1 |
+| student4                               |         2 |
++----------------------------------------+-----------+
 2 rows in set (0.00 sec)
 ```
