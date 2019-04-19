@@ -76,9 +76,73 @@ select * from (
     
     ELSE student_name
     END 
-    AS student_name, @class_id:=class_id AS class_id
+    AS student_name, @class_id:=class_id AS className
     FROM student 
     order by class_id
 ) as temp
 ;
+```
+把set变量的语句简化一下
+```
+
+select * from (
+
+    SELECT @student_name:= 
+    
+    CASE 
+    
+    WHEN @class_id=class_id 
+    
+    THEN concat(@student_name, ', ' ,student_name)
+    
+    ELSE student_name
+    END 
+    AS student_name, @class_id:=class_id AS className
+    FROM student cross join (select @student_name:='', @class_id:='') init
+    order by class_id
+) as temp
+;
+```
+```
++----------------------------------------+-----------+
+| student_name                           | className |
++----------------------------------------+-----------+
+| student1                               |         1 |
+| student1, student2                     |         1 |
+| student1, student2, student3           |         1 |
+| student1, student2, student3, student5 |         1 |
+| student4                               |         2 |
++----------------------------------------+-----------+
+5 rows in set (0.00 sec)
+```
+
+如果要只取每个class的一条
+```
+select MAX(student_name),className  from (
+
+    SELECT @student_name:= 
+    
+    CASE 
+    
+    WHEN @class_id=class_id 
+    
+    THEN concat(@student_name, ', ' ,student_name)
+    
+    ELSE student_name
+    END 
+    AS student_name, @class_id:=class_id AS className
+    FROM student cross join (select @student_name:='', @class_id:='') init
+    order by class_id 
+) as temp
+group by className
+;
+```
+```
++------------------------------+----------+
+| studentNames                 | class_id |
++------------------------------+----------+
+| student1, student2, student3 |        1 |
+| student4                     |        2 |
++------------------------------+----------+
+2 rows in set (0.00 sec)
 ```
