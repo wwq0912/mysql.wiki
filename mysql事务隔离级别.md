@@ -34,6 +34,9 @@ delete from table where ?; <br>
  | 意向共享锁is		| 兼容       |   冲突		|  兼容	  |      兼容| 
  | 意向排他锁ix	   |  冲突		|  冲突		|  兼容	    |    兼容| 
 
+shen
+
+
 下面会用到锁的知识--， 
 https://blog.csdn.net/zhongyangjian/article/details/51968675?utm_source=blogxgwz9 （好的例子！！）<br>
 例子在1.2.1 锁与索引的关系<br>
