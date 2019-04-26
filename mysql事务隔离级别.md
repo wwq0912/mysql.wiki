@@ -15,9 +15,9 @@ Transaction isolation Sector<br>
 <br>
 
 读操作可以分成两类：快照读 (snapshot read)与当前读 (current read)
-* 快照读：普通的select语句
+* 快照读：普通的select语句  ---不加锁
 * 当前读：
-select * from table where ? lock in share mode; <br>
+select * from table where ? lock in share mode; --共享锁<br> 
 select * from table where ? for update; <br>
 insert into table values (…); <br>
 update table set ? where ?; <br>
